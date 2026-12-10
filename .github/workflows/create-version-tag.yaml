@@ -1,4 +1,4 @@
-ame: Create version tag
+name: Create version tag
 on:
   pull_request:
     types: [ closed ]
