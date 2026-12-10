@@ -27,7 +27,7 @@ jobs:
           #   workload: maui-android
           #   extra: "-p:AcceptAndroidSDKLicenses=true -p:EnableSourceLink=false"
           - name: MacCatalyst
-            os: macos-latest
+            os: macos-26.0
             framework: net10.0-maccatalyst
             workload: maui-maccatalyst
             extra: "-p:EnableSourceLink=false"
@@ -49,12 +49,17 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
-      - name: Select Xcode 26.0 (Mac only)
+      - name: Select Xcode 26.0.1 (Mac only)
         if: runner.os == 'macOS'
-        run: sudo xcode-select -s /Applications/Xcode_26.0.app/Contents/Developer
+        run: sudo xcode-select -s /Applications/Xcode_26.0.1.app/Contents/Developer
 
-      - name: Install MAUI workload
+      - name: Install MAUI workload (non-Mac)
+        if: runner.os != 'macOS'
         run: dotnet workload install ${{ matrix.workload }}
+
+      - name: Install MAUI workload (Mac only)
+        if: runner.os == 'macOS'
+        run: dotnet workload install ${{ matrix.workload }} --version 10.0.404
 
       - name: Restore (Windows only)
         if: runner.os == 'windows'
