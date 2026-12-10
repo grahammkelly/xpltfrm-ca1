@@ -56,8 +56,14 @@ jobs:
       - name: Install MAUI workload
         run: dotnet workload install ${{ matrix.workload }}
 
-      - name: Restore
+      - name: Restore (non-Windows)
+        if: runner.os != 'windows'
         run: dotnet restore -p:TargetFramework=${{ matrix.framework }}
 
-      - name: Build
+      - name: Build (non-Windows)
+        if: runner.os != 'windows'
         run: dotnet build -f ${{ matrix.framework }} -c Release --no-restore ${{ matrix.extra }}
+
+      - name: Build (Windows)
+        if: runner.os == 'windows'
+        run: dotnet build -f ${{ matrix.framework }} -c Release ${{ matrix.extra }}
