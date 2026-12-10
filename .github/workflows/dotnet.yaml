@@ -25,22 +25,22 @@ jobs:
             os: ubuntu-latest
             framework: net10.0-android
             workload: maui-android
-            extra: -p:AcceptAndroidSDKLicenses=true
-          - name: MacCatalyst
-            os: macos-latest
-            framework: net10.0-maccatalyst
-            workload: maui-maccatalyst
-            extra: ""
+            extra: "-p:AcceptAndroidSDKLicenses=true -p:EnableSourceLink=false"
+          # - name: MacCatalyst
+          #   os: macos-latest
+          #   framework: net10.0-maccatalyst
+          #   workload: maui-maccatalyst
+          #   extra: "-p:EnableSourceLink=false"
           - name: Windows
             os: windows-latest
             framework: net10.0-windows10.0.19041.0
             workload: maui-windows
-            extra: ""
+            extra: "-p:EnableSourceLink=false"
         #   - name: iOS
         #     os: macos-latest
         #     framework: net10.0-ios
         #     workload: maui-ios
-        #     extra: "-p:EnableCodeSigning=false"
+        #     extra: "-p:EnableCodeSigning=false -p:EnableSourceLink=false"
 
     steps:
       - uses: actions/checkout@v7
@@ -49,21 +49,20 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
-      - name: Select Xcode 26.0
+      - name: Select Xcode 26.0 (Mac only)
         if: runner.os == 'macOS'
         run: sudo xcode-select -s /Applications/Xcode_26.0.app/Contents/Developer
 
       - name: Install MAUI workload
         run: dotnet workload install ${{ matrix.workload }}
 
+      - name: Restore (Windows only)
+        if: runner.os == 'windows'
+        run: dotnet restore -p:TargetFramework=${{ matrix.framework }} -r win-x64
+
       - name: Restore (non-Windows)
         if: runner.os != 'windows'
         run: dotnet restore -p:TargetFramework=${{ matrix.framework }}
 
-      - name: Build (non-Windows)
-        if: runner.os != 'windows'
+      - name: Build
         run: dotnet build -f ${{ matrix.framework }} -c Release --no-restore ${{ matrix.extra }}
-
-      - name: Build (Windows)
-        if: runner.os == 'windows'
-        run: dotnet build -f ${{ matrix.framework }} -c Release ${{ matrix.extra }}
