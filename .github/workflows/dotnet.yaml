@@ -21,21 +21,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Android
-            os: ubuntu-latest
-            framework: net10.0-android
-            workload: maui-android
-            extra: "-p:AcceptAndroidSDKLicenses=true -p:EnableSourceLink=false"
-          # - name: MacCatalyst
-          #   os: macos-latest
-          #   framework: net10.0-maccatalyst
-          #   workload: maui-maccatalyst
-          #   extra: "-p:EnableSourceLink=false"
-          - name: Windows
-            os: windows-latest
-            framework: net10.0-windows10.0.19041.0
-            workload: maui-windows
+          # - name: Android
+          #   os: ubuntu-latest
+          #   framework: net10.0-android
+          #   workload: maui-android
+          #   extra: "-p:AcceptAndroidSDKLicenses=true -p:EnableSourceLink=false"
+          - name: MacCatalyst
+            os: macos-latest
+            framework: net10.0-maccatalyst
+            workload: maui-maccatalyst
             extra: "-p:EnableSourceLink=false"
+          # - name: Windows
+          #   os: windows-latest
+          #   framework: net10.0-windows10.0.19041.0
+          #   workload: maui-windows
+          #   extra: "-p:EnableSourceLink=false"
         #   - name: iOS
         #     os: macos-latest
         #     framework: net10.0-ios
