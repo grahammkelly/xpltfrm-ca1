@@ -1,20 +1,42 @@
-﻿namespace ca1;
+﻿using System.ComponentModel;
 
-public partial class MainPage : ContentPage {
-  int count = 0;
+namespace ca1;
 
-  public MainPage() {
+public partial class SplashPage : ContentPage {
+  private bool ReadyToLogin {
+    get => (!String.IsNullOrWhiteSpace(username)) && (!String.IsNullOrWhiteSpace(phoneNum));
+  }
+  
+  string username = string.Empty;
+  string phoneNum = string.Empty;
+
+  public SplashPage() {
     InitializeComponent();
+    
+    UsernameEntry.Text = Preferences.Get("username", "");
+    username = UsernameEntry.Text;
+    PhoneNumEntry.Text = Preferences.Get("phoneNum", "");
+    phoneNum = PhoneNumEntry.Text;
+    
+    ContinueBtn.IsEnabled = ReadyToLogin;
   }
 
-  private void OnCounterClicked(object? sender, EventArgs e) {
-    count++;
+  private void OnChangedUsername(object? sender, PropertyChangedEventArgs e) {
+    username = UsernameEntry.Text;
+    ContinueBtn.IsEnabled = ReadyToLogin;
+  }
 
-    if (count == 1)
-      CounterBtn.Text = $"Clicked {count} time";
-    else
-      CounterBtn.Text = $"Clicked {count} times";
+  private void OnChangedPhoneNum(object? sender, PropertyChangedEventArgs e) {
+    //Should validate that phone number is valid
+    phoneNum = PhoneNumEntry.Text;
+    ContinueBtn.IsEnabled = ReadyToLogin;
+  }
 
-    SemanticScreenReader.Announce(CounterBtn.Text);
+  private void OnClickedContinue(object? sender, EventArgs e) {
+    //We know the login criteria is met because the button is only enabled if they are
+    Preferences.Set("username", username);
+    Preferences.Set("phoneNum", phoneNum);
+    
+    //Navigate to the Next page
   }
 }
