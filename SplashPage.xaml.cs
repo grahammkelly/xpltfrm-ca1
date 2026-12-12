@@ -32,11 +32,11 @@ public partial class SplashPage : ContentPage {
     ContinueBtn.IsEnabled = ReadyToLogin;
   }
 
-  private async void OnClickedContinue(object? sender, EventArgs e) {
+  private void OnClickedContinue(object? sender, EventArgs e) {
     //We know the login criteria is met because the button is only enabled if they _are_ met
     Preferences.Set("username", username);
     Preferences.Set("phoneNum", phoneNum);
     
-    await Shell.Current.GoToAsync(nameof(OrderPage));
+    Navigation.PushAsync(new OrderPage());
   }
 }
