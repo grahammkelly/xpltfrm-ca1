@@ -57,8 +57,8 @@
                         Not sure how to split the text into multiple lines here and have it display as a single line 
                         ('...' \ <new line> '...' type of thing). So leaving it as a long line inside the Label 
                     -->
-                    <Label HorizontalTextAlignment="Justify" FontSize="8" LineBreakMode="WordWrap">
-                        Please be aware, the information gathered on this page is for the purposes of the continuous assessment project only. Information is NOT passed to any downstream systems. No validation of phone numbers will be carried out
+                    <Label HorizontalTextAlignment="Justify" FontSize="10" LineBreakMode="WordWrap">
+                        Please be aware, the information gathered on this page is for the purposes of the continuous assessment project only. Information is NOT passed to any downstream systems. No validation of any information collected will be carried out either internally or against external systems.
                     </Label>
                 </ScrollView>
             </Border>
