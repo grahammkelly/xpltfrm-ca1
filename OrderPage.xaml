@@ -13,6 +13,14 @@
                 Text="Place your order"
                 Style="{StaticResource Headline}"
                 SemanticProperties.HeadingLevel="Level1" />
+            
+            <Button x:Name="CheckoutBtn"
+                    Text="Checkout"
+                    IsEnabled="True"
+                    SemanticProperties.Hint="Place your order"
+                    Clicked="OnClickedCheckout"
+                    HorizontalOptions="Fill" 
+                    WidthRequest="300" />
 
         </VerticalStackLayout>
     </ScrollView>
