@@ -10,6 +10,33 @@
                 Text="Review our service"
                 Style="{StaticResource Headline}"
                 SemanticProperties.HeadingLevel="Level1" />
+            
+            <Label Text="Please tell us what you think of our service" />
+            <Entry HeightRequest="200" x:Name="ReviewComment" />
+            
+            <Label Text="Please review your server" />
+            <!-- <CarouselView ItemsSource="{Binding Servers}"> -->
+            <!--     <CarouselView.ItemTemplate> -->
+            <!--         <DataTemplate x:DataType="models:Server"> -->
+            <!--             <StackLayout> -->
+            <!--                 <Border Stroke="DarkGrey" StrokeShape="RoundedRectangle 5" -->
+            <!--                         HorizontalOptions="Center" VerticalOptions="Center" > -->
+            <!--                     <VerticalStackLayout Padding="30, 0" Spacing="10"> -->
+            <!--                         <Image Source="{Binding imgUrl}" HorizontalOptions="Center"/> -->
+            <!--                         <Label Text="{Binding serverName}" HorizontalTextAlignment="Center"/> -->
+            <!--                     </VerticalStackLayout> -->
+            <!--                 </Border> -->
+            <!--             </StackLayout> -->
+            <!--         </DataTemplate> -->
+            <!--     </CarouselView.ItemTemplate> -->
+            <!-- </CarouselView> -->
+            
+            <Button x:Name="SubmitBtn" Text="Submit Comment" 
+                    Clicked="OnClickedSubmit"
+                    IsEnabled="True"
+                    SemanticProperties.Hint="Place your order"
+                    HorizontalOptions="Fill" 
+                    WidthRequest="300" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
