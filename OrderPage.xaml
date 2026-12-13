@@ -6,6 +6,19 @@
 
     <ScrollView>
         <VerticalStackLayout Padding="30,0" Spacing="25">
+            <Grid RowDefinitions="Auto" ColumnDefinitions="*, *, *, *, *" ColumnSpacing="10" >
+                <Image Grid.Column="3" Source="icon_history.png" HeightRequest="40" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTapOrderHistory" />
+                    </Image.GestureRecognizers>
+                </Image>
+                <Image Grid.Column="4" Source="icon_comment.png" HeightRequest="40" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTapComment" />
+                    </Image.GestureRecognizers>
+                </Image>
+            </Grid>
+
             <Label
                 Text="Place your order"
                 Style="{StaticResource Headline}"

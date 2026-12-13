@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ca1.CheckoutPage"
+             Title="Checkout">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,0" Spacing="25">
+            <Grid RowDefinitions="Auto" ColumnDefinitions="*, *, *, *, *" ColumnSpacing="10" >
+                <Image Grid.Column="4" Source="icon_comment.png" HeightRequest="40" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTapComment" />
+                    </Image.GestureRecognizers>
+                </Image>
+            </Grid>
+
+            <Label
+                Text="Checkout"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+            
+            <HorizontalStackLayout Padding="10" Spacing="25" HorizontalOptions="Center">
+                <Button x:Name="PayAtTilBtn"
+                        Text="Pay at til"
+                        IsEnabled="True"
+                        SemanticProperties.Hint="Pay at the til"
+                        Clicked="OnClickedPayAtTil"
+                        HorizontalOptions="Center"
+                        LineBreakMode="WordWrap" />
+                <!-- Unfortunately, according to SO question 72804281 
+                     (https://stackoverflow.com/questions/72804281/words-not-wrapping) using LineBreakMode="WordWrap" 
+                     breaks long text in buttone corrrectly but seems to break the Centering of the text -->
+                <Button x:Name="PayByCCBtn"
+                        Text="Pay with&#10;Credit Card"
+                        IsEnabled="True"
+                        SemanticProperties.Hint="Pay with Credit card"
+                        Clicked="OnClickedPayByCC"
+                        HorizontalOptions="Center"
+                        LineBreakMode="WordWrap" />
+                <Button x:Name="CancelBtn"
+                        Text="Cancel&#10;Order"
+                        IsEnabled="True"
+                        SemanticProperties.Hint="Cancel order"
+                        Clicked="OnClickedCancel"
+                        HorizontalOptions="Center"
+                        LineBreakMode="WordWrap"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
