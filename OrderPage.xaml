@@ -5,10 +5,7 @@
              Title="Order">
 
     <ScrollView>
-        <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
-
+        <VerticalStackLayout Padding="30,0" Spacing="25">
             <Label
                 Text="Place your order"
                 Style="{StaticResource Headline}"
@@ -21,8 +18,6 @@
                     Clicked="OnClickedCheckout"
                     HorizontalOptions="Fill" 
                     WidthRequest="300" />
-
         </VerticalStackLayout>
     </ScrollView>
-
 </ContentPage>

@@ -4,14 +4,12 @@
              x:Class="ca1.SplashPage">
 
     <ScrollView>
-        <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
+        <VerticalStackLayout Padding="30,0" Spacing="25">
             <Image
                 Source="logo_coffee_001.png"
                 HeightRequest="250"
                 Aspect="AspectFit"
-                SemanticProperties.Description="dot net bot in a submarine number ten" />
+                SemanticProperties.Description="Coffee cafe logo" />
 
             <Label
                 Text="Coffee cafe"
@@ -62,8 +60,6 @@
                     </Label>
                 </ScrollView>
             </Border>
-
         </VerticalStackLayout>
     </ScrollView>
-
 </ContentPage>
