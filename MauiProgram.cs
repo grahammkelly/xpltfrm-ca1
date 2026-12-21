@@ -1,5 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
 
+using ca1.ViewModels;
+using ca1.Views;
+
 namespace ca1;
 
 public static class MauiProgram {
@@ -11,6 +14,9 @@ public static class MauiProgram {
           fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
           fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
         });
+
+    builder.Services.AddSingleton<SplashPageViewModel>();
+    builder.Services.AddSingleton<SplashPage>();
 
 #if DEBUG
     builder.Logging.AddDebug();

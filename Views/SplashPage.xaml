@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ca1.Views.SplashPage"
+             xmlns:viewModels="clr-namespace:ca1.ViewModels"
+             x:DataType="viewModels:SplashPageViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,0" Spacing="25">
+            <Image
+                Source="logo_coffee_001.png"
+                HeightRequest="250"
+                Aspect="AspectFit"
+                SemanticProperties.Description="Coffee cafe logo" />
+
+            <Label
+                Text="Coffee cafe"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label
+                Text="Welcome to Coffee cafe&#10;Place your order here"
+                Style="{StaticResource SubHeadline}"
+                SemanticProperties.HeadingLevel="Level2"
+                SemanticProperties.Description="Welcome to Coffee cafe" />
+            
+            <Grid RowDefinitions="Auto, Auto" RowSpacing="10" 
+                  ColumnDefinitions="*, *" ColumnSpacing="10">
+                <!-- 
+                    Did not apply the TextAlignment as a `ContentPage.Resources` style as it would then apply to ALL
+                    Labels on the page, not just those in the Grid
+                -->
+                <Label Grid.Row="0" Grid.Column="0" HorizontalTextAlignment="End" VerticalTextAlignment="Center">
+                    Your name
+                </Label>
+                <Entry Grid.Row="0" Grid.Column="1"
+                       Placeholder="Enter your name" Text="{Binding UserName}" />
+                
+                <Label Grid.Row="1" Grid.Column="0" HorizontalTextAlignment="End" VerticalTextAlignment="Center">
+                    Phone number
+                </Label>
+                <Entry Grid.Row="1" Grid.Column="1"
+                       Placeholder="Enter a phone number" Text="{Binding PhoneNum}" />
+            </Grid>
+
+            <Button Text="Place Order" SemanticProperties.Hint="Place your order"
+                    IsPlatformEnabled="False"
+                    Command="{Binding PlaceOrderCommand}" />
+            <Border Padding="8" BackgroundColor="LightGray" StrokeThickness="1" IsVisible="True">
+                <ScrollView>
+                    <!-- 
+                        Not sure how to split the text into multiple lines here and have it display as a single line 
+                        ('...' \ <new line> '...' type of thing). So leaving it as a long line inside the Label 
+                    -->
+                    <Label HorizontalTextAlignment="Justify" FontSize="10" LineBreakMode="WordWrap">
+                        Please be aware, the information gathered on this page is for the purposes of the continuous assessment project only. Information is NOT passed to any downstream systems. No validation of any information collected will be carried out either internally or against external systems.
+                    </Label>
+                </ScrollView>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
