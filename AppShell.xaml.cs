@@ -6,6 +6,7 @@ public partial class AppShell : Shell {
   public AppShell() {
     InitializeComponent();
 
-    Routing.RegisterRoute(SplashPage.NAME, typeof(SplashPage));
+    // Routing.RegisterRoute(SplashPage.NAME, typeof(SplashPage));
+    // Routing.RegisterRoute(PlaceOrderPage.NAME, typeof(PlaceOrderPage));
   }
 }

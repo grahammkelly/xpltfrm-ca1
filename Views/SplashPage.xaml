@@ -46,6 +46,7 @@
             <Button Text="Place Order" SemanticProperties.Hint="Place your order"
                     IsPlatformEnabled="False"
                     Command="{Binding PlaceOrderCommand}" />
+            
             <Border Padding="8" BackgroundColor="LightGray" StrokeThickness="1" IsVisible="True">
                 <ScrollView>
                     <!-- 

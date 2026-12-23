@@ -1,0 +1,82 @@
+[
+  {
+    "Id" : 1,
+    "Category": "HotDrinks",
+    "Name": "Capuchino",
+    "Price": 3.90,
+    "ImgSrc": "img_capuchino.png",
+    "Available": true
+  },
+  {
+    "Id" : 2,
+    "Category": "HotDrinks",
+    "Name": "Tea",
+    "Price": 3.60,
+    "ImgSrc": "img_english_tea.png",
+    "Available": true
+  },
+  {
+    "Id" : 3,
+    "Category": "HotDrinks",
+    "Name": "Green Tea",
+    "Price": 4.40,
+    "ImgSrc": "img_green_tea.png",
+    "Available": true
+  },
+  {
+    "Id" : 4,
+    "Category": "HotDrinks",
+    "Name": "Flat white",
+    "Price": 4.10,
+    "ImgSrc": "img_flat_white.png",
+    "Available": true
+  },
+  {
+    "Id" : 5,
+    "Category": "HotDrinks",
+    "Name": "Hot chocolate",
+    "Price": 5.40,
+    "ImgSrc": "img_hot_chocolate.png",
+    "Available": true
+  },
+  {
+    "Id" : 11,
+    "Category": "ColdDrinks",
+    "Name": "Water",
+    "Price": 2.80,
+    "ImgSrc": "",
+    "Available": true
+  },
+  {
+    "Id" : 12,
+    "Category": "ColdDrinks",
+    "Name": "Milk",
+    "Price": 1.50,
+    "ImgSrc": "",
+    "Available": true
+  },
+  {
+    "Id" : 21,
+    "Category": "Other",
+    "Name": "Croisant",
+    "Price": 5.65,
+    "ImgSrc": "img_croisant.png",
+    "Available": true
+  },
+  {
+    "Id" : 22,
+    "Category": "Other",
+    "Name": "Toastie Cheese",
+    "Price": 7.60,
+    "ImgSrc": "img_croque_monsieur.png",
+    "Available": true
+  },
+  {
+    "Id" : 23,
+    "Category": "Other",
+    "Name": "Chicken Ceasar wrap",
+    "Price": 9.50,
+    "ImgSrc": "img_chicken_ceasar_wrap.png",
+    "Available": true
+  }
+]

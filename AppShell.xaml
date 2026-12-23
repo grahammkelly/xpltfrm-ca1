@@ -5,11 +5,16 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:ca1"
     xmlns:views="clr-namespace:ca1.Views"
-    Title="ca1">
+    Title="ca1"
+    FlyoutBehavior="Disabled">
 
     <ShellContent
-        Title="Home"
+        Title="Splash"
         ContentTemplate="{DataTemplate views:SplashPage}"
-        Route="SplashPage" />
+        Route="Splash" />
+    
+    <ShellContent Title="Place Order"
+                  ContentTemplate="{DataTemplate views:PlaceOrderPage}"
+                  Route="PlaceOrder" />
 
 </Shell>

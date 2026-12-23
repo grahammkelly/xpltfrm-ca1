@@ -29,7 +29,7 @@ public class Order {
 
   public static Order NewOrder(string userName) {
     return new Order(userName, DateTime.Now) {
-        Fulfilled = false;
+        Fulfilled = false
     };
   }
 

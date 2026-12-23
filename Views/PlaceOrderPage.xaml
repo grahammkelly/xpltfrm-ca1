@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ca1.Views.PlaceOrderPage"
+             xmlns:viewModels="clr-namespace:ca1.ViewModels"
+             x:DataType="viewModels:PlaceOrderViewModel"
+             xmlns:models="clr-namespace:ca1.Models">
+    <Grid RowDefinitions="*, Auto, Auto">
+            <CarouselView Grid.Row="0" ItemsSource="{Binding CategorizedItemsForSale}" Loop="False">
+                <CarouselView.ItemTemplate >
+                    <DataTemplate x:DataType="models:CategorizedItems">
+                        <Border Stroke="DarkGray">
+                            <ScrollView>
+                                <VerticalStackLayout Padding="30, 0" Spacing ="25">
+                                
+                                    <!-- <Label Text="{Binding CategoryText}" -->
+                                    <!--        Style="{StaticResource Headline}" -->
+                                    <!--        SemanticProperties.HeadingLevel="Level1" /> -->
+                                    <Image Source="{Binding ImageSrc}"
+                                           HeightRequest="250"
+                                           Aspect="AspectFit" />
+                                </VerticalStackLayout>
+                            </ScrollView>
+                        </Border>
+                    </DataTemplate>
+                </CarouselView.ItemTemplate>
+            </CarouselView>
+        
+            <IndicatorView Grid.Row="1" 
+                           IndicatorColor="LightGray" SelectedIndicatorColor="DarkGray" 
+                           HorizontalOptions="Center"/>
+
+            <Button Grid.Row="2" Text="Checkout" SemanticProperties.Hint="Verify and pay for your order"
+                    IsPlatformEnabled="False"
+                    Command="{Binding CheckoutOrderCommand}" />
+        </Grid>
+</ContentPage>

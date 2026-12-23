@@ -1,3 +1,5 @@
+using ca1.Views;
+
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -21,7 +23,8 @@ public partial class SplashPageViewModel : ObservableObject {
     PhoneNum = Preferences.Get("phoneNum", string.Empty);
   }
   
-  public bool CanPlaceOrder => (!string.IsNullOrWhiteSpace(UserName)) && (!string.IsNullOrWhiteSpace(PhoneNum));
+  public bool CanPlaceOrder => 
+      (!string.IsNullOrWhiteSpace(UserName)) && (!string.IsNullOrWhiteSpace(PhoneNum));
 
   [RelayCommand(CanExecute = nameof(CanPlaceOrder))]
   public async void PlaceOrder() {
@@ -31,5 +34,7 @@ public partial class SplashPageViewModel : ObservableObject {
     Preferences.Set("phoneNum", PhoneNum);
     
     //Navigate to the next page (PlaceOrder)
+    await Shell.Current.GoToAsync($"//{PlaceOrderPage.NAME}");
   }
+  
 }
